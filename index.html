@@ -66,21 +66,16 @@
       <p>Get product updates and tips.</p>
 
       <div class="row">
-        <!-- no label, placeholder-only -->
         <input id="email" placeholder="Email address" />
 
-        <!-- click-only; not keyboard accessible -->
         <div class="btn" id="submit">Sign up</div>
       </div>
 
-      <!-- help text not programmatically associated to input -->
       <div class="help" id="hint">We’ll never share your email.</div>
 
-      <!-- error not tied to input; not announced; appears visually only -->
       <div class="error" id="error">Please enter a valid email.</div>
     </div>
 
-    <!-- toast not announced -->
     <div class="toast" id="toast">Subscribed!</div>
 
     <script>
@@ -90,21 +85,17 @@
 
       submit.addEventListener("click", () => {
         const value = email.value.trim();
-
-        // intentionally simplistic validation
         const ok = value.includes("@") && value.includes(".");
 
         if (!ok) {
           error.style.display = "block";
           error.textContent = "Please enter a valid email.";
-          // doesn't focus the field, doesn't set aria-invalid, etc.
           return;
         }
 
         error.style.display = "none";
         showToast("Subscribed!");
         email.value = "";
-        // focus is lost / not managed
       });
 
       function showToast(text) {
