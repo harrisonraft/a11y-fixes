@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subscribe</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 24px;
+        background: #f6f6f6;
+        color: #777; /* intentionally low-ish contrast */
+      }
+
+      .card {
+        max-width: 520px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 10px;
+        padding: 16px;
+        box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      }
+
+      /* intentionally remove focus outline */
+      :focus { outline: none; }
+
+      .row { display: flex; gap: 10px; align-items: center; }
+      input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+      }
+
+      /* div pretending to be a button */
+      .btn {
+        padding: 10px 12px;
+        background: #e2e2e2;
+        border-radius: 8px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .help { font-size: 12px; color: #9a9a9a; margin-top: 8px; }
+      .error { font-size: 12px; color: #d66; margin-top: 10px; display: none; }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        background: #222;
+        color: #bbb;
+        padding: 10px 12px;
+        border-radius: 999px;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h3 style="max-width:520px;margin:0 auto 10px;">Acme Weekly</h3>
+
+    <div class="card">
+      <p>Get product updates and tips.</p>
+
+      <div class="row">
+        <!-- no label, placeholder-only -->
+        <input id="email" placeholder="Email address" />
+
+        <!-- click-only; not keyboard accessible -->
+        <div class="btn" id="submit">Sign up</div>
+      </div>
+
+      <!-- help text not programmatically associated to input -->
+      <div class="help" id="hint">We’ll never share your email.</div>
+
+      <!-- error not tied to input; not announced; appears visually only -->
+      <div class="error" id="error">Please enter a valid email.</div>
+    </div>
+
+    <!-- toast not announced -->
+    <div class="toast" id="toast">Subscribed!</div>
+
+    <script>
+      const email = document.getElementById("email");
+      const submit = document.getElementById("submit");
+      const error = document.getElementById("error");
+
+      submit.addEventListener("click", () => {
+        const value = email.value.trim();
+
+        // intentionally simplistic validation
+        const ok = value.includes("@") && value.includes(".");
+
+        if (!ok) {
+          error.style.display = "block";
+          error.textContent = "Please enter a valid email.";
+          // doesn't focus the field, doesn't set aria-invalid, etc.
+          return;
+        }
+
+        error.style.display = "none";
+        showToast("Subscribed!");
+        email.value = "";
+        // focus is lost / not managed
+      });
+
+      function showToast(text) {
+        const toast = document.getElementById("toast");
+        toast.textContent = text;
+        toast.style.display = "block";
+        setTimeout(() => (toast.style.display = "none"), 1300);
+      }
+    </script>
+  </body>
+</html>
